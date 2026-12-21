@@ -1,0 +1,179 @@
+"""RSSから記事を集めて articles.json を作る（標準ライブラリのみ）。
+FEEDS に1行足せば媒体を追加できます。URLはRSSでもサイトのページでもOK（RSSは自動で探します）。"""
+import json, re, html, urllib.request
+import xml.etree.ElementTree as ET
+from urllib.parse import urljoin
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
+
+# (表示名, URL, 区分, キーワードで絞るか)
+FEEDS = [
+    ("AXIS", "https://www.axismag.jp/feed", "国内", True),
+    ("JDN", "https://www.japandesign.ne.jp/feed/", "国内", True),
+    ("Dezeen", "https://www.dezeen.com/feed/", "海外", True),
+    ("designboom", "https://www.designboom.com/feed/", "海外", True),
+    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),
+    ("TECTURE MAG", "https://mag.tecture.jp/product/", "国内", False),
+    ("無印良品の家", "https://house.muji.com/life/", "国内", False),
+    ("知財図鑑", "https://chizaizukan.com/", "国内", True),
+    ("MAGIS", "https://journal.magisjapan.com/", "ブランド", False),
+]
+# 家具・インテリアに直結するキーワード（ヒットすると「家具・インテリア」に分類）
+CORE = ["chair", "furniture", "interior", "stool", "sofa", "table", "lighting", "lamp",
+        "椅子", "イス", "家具", "インテリア", "ソファ", "テーブル", "照明", "スツール"]
+# それ以外のデザイン全般
+BROAD = ["design", "product", "exhibition", "デザイン", "展示会", "展覧会", "プロダクト"]
+PER_FEED, TOTAL = 10, 60
+UA = {"User-Agent": "Mozilla/5.0 (personal design reader)"}
+
+
+def get(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read()
+
+
+def clean(t, n=90):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= n else t[:n] + "…"
+
+
+def match(text, words):
+    t = text.lower()
+    for w in words:
+        if re.search(r"[a-z]", w):
+            if re.search(r"\b" + re.escape(w), t):
+                return True
+        elif w in t:
+            return True
+    return False
+
+
+def first_img(t):
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)', t or "")
+    return html.unescape(m.group(1)) if m else ""
+
+
+def og_image(url):
+    try:
+        h = get(url)[:300000].decode("utf-8", "ignore")
+        m = (re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', h)
+             or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', h))
+        return html.unescape(m.group(1)) if m else ""
+    except Exception:
+        return ""
+
+
+def parse_date(s):
+    try:
+        d = parsedate_to_datetime(s)
+    except Exception:
+        try:
+            d = datetime.fromisoformat((s or "").replace("Z", "+00:00"))
+        except Exception:
+            return datetime.now(timezone.utc)
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def child(e, *names):
+    for c in e:
+        if c.tag.split("}")[-1] in names:
+            return c
+    return None
+
+
+def text(e, *names):
+    c = child(e, *names)
+    return (c.text or "").strip() if c is not None else ""
+
+
+def has_entries(root):
+    return any(e.tag.split("}")[-1] in ("item", "entry") for e in root.iter())
+
+
+def load_feed(url):
+    """URLがRSSならそのまま、ページならRSSを探して読み込む。"""
+    try:
+        root = ET.fromstring(get(url))
+        if has_entries(root):
+            return root
+    except Exception:
+        pass
+    cands = []
+    try:
+        h = get(url)[:300000].decode("utf-8", "ignore")
+        for m in re.finditer(r'<link[^>]+(?:rss|atom)\+xml[^>]*>', h):
+            hm = re.search(r'href=["\']([^"\']+)', m.group(0))
+            if hm:
+                cands.append(urljoin(url, html.unescape(hm.group(1))))
+    except Exception:
+        pass
+    cands += [urljoin(url, p) for p in ("feed/", "/feed/", "rss", "/rss", "feed", "/feed")]
+    for c in cands:
+        try:
+            root = ET.fromstring(get(c))
+            if has_entries(root):
+                print("   RSS発見:", c)
+                return root
+        except Exception:
+            continue
+    raise RuntimeError("RSSが見つかりません")
+
+
+def read_feed(src, url, tag, use_filter):
+    root = load_feed(url)
+    rows = []
+    for e in root.iter():
+        if e.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        lc = child(e, "link")
+        link = lc.get("href") if lc is not None and lc.get("href") else text(e, "link")
+        title = clean(text(e, "title"), 120)
+        if not link or not title:
+            continue
+        body = text(e, "encoded", "content") + " " + text(e, "description", "summary")
+        blob = title + " " + clean(body, 600)
+        core = match(blob, CORE)
+        if use_filter and not (core or match(blob, BROAD)):
+            continue
+        img = ""
+        for c in e.iter():
+            t = c.tag.split("}")[-1]
+            if t in ("content", "thumbnail", "enclosure") and c.get("url"):
+                if t == "thumbnail" or c.get("type", "image").startswith("image") or c.get("medium") == "image":
+                    img = c.get("url")
+                    break
+        rows.append({
+            "title": title, "url": link, "source": src, "tag": tag,
+            "topic": "furniture" if core else "design",
+            "date": parse_date(text(e, "pubDate", "published", "updated", "date")),
+            "summary": clean(text(e, "description", "summary") or body),
+            "image": img or first_img(body),
+        })
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    rows = rows[:PER_FEED]
+    for r in rows:
+        if not r["image"]:
+            r["image"] = og_image(r["url"])
+    return rows
+
+
+def main():
+    items = []
+    for src, url, tag, use_filter in FEEDS:
+        try:
+            got = read_feed(src, url, tag, use_filter)
+            print(f"OK   {src}: {len(got)}件")
+            items += got
+        except Exception as ex:
+            print(f"FAIL {src}: {ex}")
+    if not items:
+        raise SystemExit("記事を1件も取得できませんでした（articles.json は更新しません）")
+    items.sort(key=lambda r: r["date"], reverse=True)
+    for r in items:
+        r["date"] = r["date"].strftime("%Y-%m-%d")
+    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "items": items[:TOTAL]}
+    with open("articles.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
+main()
