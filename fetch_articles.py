@@ -12,7 +12,7 @@ FEEDS = [
     ("JDN", "https://www.japandesign.ne.jp/feed/", "国内", True),
     ("Dezeen", "https://www.dezeen.com/feed/", "海外", True),
     ("designboom", "https://www.designboom.com/feed/", "海外", True),
-    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),
+    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", False),
     ("TECTURE MAG", "https://mag.tecture.jp/product/", "国内", False),
     ("無印良品の家", "https://house.muji.com/life/", "国内", False),
     ("知財図鑑", "https://chizaizukan.com/", "国内", True),
