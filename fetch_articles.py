@@ -12,7 +12,7 @@ FEEDS = [
     ("JDN", "https://www.japandesign.ne.jp/feed/", "国内", True),
     ("Dezeen", "https://www.dezeen.com/feed/", "海外", True),
     ("designboom", "https://www.designboom.com/feed/", "海外", True),
-    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", False),
+    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),
     ("TECTURE MAG", "https://mag.tecture.jp/product/", "国内", False),
     ("無印良品の家", "https://house.muji.com/life/", "国内", False),
     ("知財図鑑", "https://chizaizukan.com/", "国内", True),
@@ -127,6 +127,9 @@ def read_feed(src, url, tag, use_filter):
             continue
         lc = child(e, "link")
         link = lc.get("href") if lc is not None and lc.get("href") else text(e, "link")
+        if not link:  # linkが無い形式（guidやRDF形式）にも対応
+            g = text(e, "guid", "id")
+            link = g if g.startswith("http") else e.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", "")
         title = clean(text(e, "title"), 120)
         if not link or not title:
             continue
@@ -149,6 +152,14 @@ def read_feed(src, url, tag, use_filter):
             "summary": clean(text(e, "description", "summary") or body),
             "image": img or first_img(body),
         })
+    if not rows:  # 0件のときは原因調査用に中身を表示
+        n = sum(1 for e in root.iter() if e.tag.split("}")[-1] in ("item", "entry"))
+        print(f"   DEBUG {src}: 記事要素 {n}個。先頭の中身:")
+        for e in root.iter():
+            if e.tag.split("}")[-1] in ("item", "entry"):
+                for c in e:
+                    print("     ", c.tag.split("}")[-1], "=", (c.text or "").strip()[:60], dict(c.attrib) if c.attrib else "")
+                break
     rows.sort(key=lambda r: r["date"], reverse=True)
     rows = rows[:PER_FEED]
     for r in rows:
