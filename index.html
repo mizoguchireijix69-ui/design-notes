@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Design Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--tx:#2a2622;--sub:#7a7167;--ac:#8a5a34;--ln:#e2dbd0}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--card:#262320;--tx:#ece6dd;--sub:#a29889;--ac:#d9a56f;--ln:#38332e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:Georgia,"Hiragino Mincho ProN",serif;font-weight:500;font-size:28px;margin:8px 0 2px}
+.lead{color:var(--sub);font-size:13px;margin:0 0 16px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.bar button{background:none;border:1px solid var(--ln);color:var(--tx);padding:7px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+.bar button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:block;background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--ac)}
+.th{aspect-ratio:3/2;background:var(--ln);overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{padding:12px 14px 14px}
+.k{color:var(--ac);font-size:12px}
+.bd h3{margin:4px 0;font-size:16px;line-height:1.5}
+.bd p{margin:0;color:var(--sub);font-size:13px}
+a.hero{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr}
+a.hero .th{aspect-ratio:auto;min-height:240px}
+a.hero h3{font-family:Georgia,"Hiragino Mincho ProN",serif;font-weight:500;font-size:22px}
+@media (max-width:640px){a.hero{grid-template-columns:1fr}a.hero .th{aspect-ratio:3/2;min-height:0}}
+.tl{border-left:2px solid var(--ln);margin-left:6px;padding-left:16px}
+.tl .item{margin:0 0 18px;position:relative}
+.tl .item:before{content:"";position:absolute;left:-23px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.tl .y{color:var(--ac);font-weight:700}.tl h3{margin:0;font-size:16px}.tl p{margin:2px 0 0;color:var(--sub);font-size:14px}
+input,textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;margin:8px 0}.row button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:0 16px;cursor:pointer}
+.note{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0}
+.note button{float:right;background:none;border:0;color:var(--sub);cursor:pointer}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Design Notes</h1>
+<p class="lead" id="upd">読み込み中…</p>
+<div class="bar" id="tabs">
+<button data-t="news" class="on">最新記事</button><button data-t="hist">デザイン史</button><button data-t="memo">メモ</button>
+</div>
+
+<section id="news">
+<div class="bar" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="hist" hidden><div class="tl" id="tl"></div></section>
+<section id="memo" hidden>
+<textarea id="mt" rows="3" placeholder="気になった椅子、ディテール、言葉など"></textarea>
+<div class="row"><input id="mu" placeholder="リンク（任意）"><button id="add">保存</button></div>
+<div id="ml"></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function ok(u){return /^https?:\/\//.test(u)}
+var items=[],cur="すべて";
+
+function showNews(){
+  var list=items.filter(function(a){return cur==="すべて"||a.source===cur});
+  $("grid").innerHTML=list.length?list.map(function(a,i){
+    var img=ok(a.image)?'<div class="th"><img src="'+esc(a.image)+'" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.parentNode.style.display=\'none\'"></div>':'<div class="th"></div>';
+    return '<a class="card'+(i===0?' hero':'')+'" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+img+
+      '<div class="bd"><div class="k">'+esc(a.source)+' ・ '+esc(a.date)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary||"")+'</p></div></a>'}).join(""):
+    '<p class="lead">記事がまだありません。GitHubのActionsタブから update-articles を一度実行してください。</p>';
+}
+function chips(){
+  var names=["すべて"];items.forEach(function(a){if(names.indexOf(a.source)<0)names.push(a.source)});
+  $("chips").innerHTML=names.map(function(n){return '<button class="'+(n===cur?"on":"")+'" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join("");
+  $("chips").querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.n;chips();showNews()}});
+}
+fetch("articles.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
+  items=d.items||[];$("upd").textContent="最終更新 "+(d.updated||"—")+"（数日おきに自動更新）";chips();showNews();
+}).catch(function(){$("upd").textContent="articles.json を読み込めませんでした";showNews()});
+
+var HIST=[["1859","Thonet No.14","曲木技術による量産椅子。近代家具の原点。"],["1919","バウハウス設立","芸術と工業の統合を掲げた。"],["1933","アアルト Stool 60","積層合板と曲げ脚の北欧モダン。"],["1949","ウェグナー The Chair","木工の細部を極めた名作。"],["1954","柳宗理 バタフライスツール","成形合板で日本の造形を示した。"],["1956","イームズ ラウンジチェア","成形合板と革の快適性を量産へ。"],["1981","メンフィス","色・柄・形の自由さでモダニズムに異を唱えた。"],["1986","倉俣史朗 How High the Moon","メッシュで軽さと透明感を椅子に。"],["2006","Super Normal","日常のものの再評価。"]];
+$("tl").innerHTML=HIST.map(function(h){return '<div class="item"><span class="y">'+h[0]+'</span><h3>'+h[1]+'</h3><p>'+h[2]+'</p></div>'}).join("");
+
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+  ["news","hist","memo"].forEach(function(id){$(id).hidden=(id!==b.dataset.t)})}});
+
+var memos=[];try{memos=JSON.parse(localStorage.getItem("dn_memos")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("dn_memos",JSON.stringify(memos))}catch(e){}}
+function render(){$("ml").innerHTML=memos.map(function(m,i){
+  return '<div class="note"><button onclick="del('+i+')">削除</button>'+esc(m.t)+(ok(m.u)?'<br><a href="'+esc(m.u)+'" target="_blank" rel="noopener" style="color:var(--ac)">リンクを開く</a>':"")+'<br><small>'+esc(m.d)+'</small></div>'}).join("")}
+function del(i){memos.splice(i,1);save();render()}
+$("add").onclick=function(){var t=$("mt").value.trim();if(!t)return;
+  memos.unshift({t:t,u:$("mu").value.trim(),d:new Date().toLocaleDateString("ja-JP")});$("mt").value="";$("mu").value="";save();render()};
+render();
+</script>
+</body>
+</html>
