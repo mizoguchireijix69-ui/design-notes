@@ -18,11 +18,18 @@ FEEDS = [
     ("知財図鑑", "https://chizaizukan.com/", "国内", True),
     ("MAGIS", "https://journal.magisjapan.com/", "ブランド", False),
 ]
-# 家具・インテリアに直結するキーワード（ヒットすると「家具・インテリア」に分類）
-CORE = ["chair", "furniture", "interior", "stool", "sofa", "table", "lighting", "lamp",
-        "椅子", "イス", "家具", "インテリア", "ソファ", "テーブル", "照明", "スツール"]
-# それ以外のデザイン全般
-BROAD = ["design", "product", "exhibition", "デザイン", "展示会", "展覧会", "プロダクト"]
+# タブの分類キーワード（記事の題名・概要・本文に含まれると、そのタブに入ります。複数のタブに入ることもあります）
+TOPICS = {
+    "furniture": ["furniture", "shelf", "shelving", "cabinet", "storage", "bed", "sideboard",
+                  "家具", "ソファ", "収納", "棚", "ベッド", "キャビネット"],
+    "chair": ["chair", "stool", "armchair", "bench", "椅子", "イス", "チェア", "スツール", "ベンチ"],
+    "table": ["table", "desk", "テーブル", "デスク", "机"],
+    "product": ["product", "industrial design", "appliance", "プロダクト", "製品", "家電"],
+    "interior": ["interior", "lighting", "lamp", "rug", "インテリア", "内装", "照明", "ラグ", "カーテン"],
+    "studio": ["studio", "design office", "atelier", "スタジオ", "事務所", "アトリエ"],
+}
+# どのタブにも当たらなくても、デザイン全般の記事として取り込むための語
+BROAD = ["design", "exhibition", "デザイン", "展示会", "展覧会"]
 PER_FEED, TOTAL = 10, 60
 UA = {"User-Agent": "Mozilla/5.0 (personal design reader)"}
 
@@ -53,6 +60,13 @@ def match(text, words):
         elif w in t:
             return True
     return False
+
+
+def classify(blob):
+    t = [k for k, words in TOPICS.items() if match(blob, words)]
+    if ("chair" in t or "table" in t) and "furniture" not in t:
+        t.append("furniture")  # チェアやテーブルは家具にも含める
+    return t
 
 
 def first_img(t):
@@ -142,8 +156,8 @@ def read_feed(src, url, tag, use_filter):
             continue
         body = text(e, "encoded", "content") + " " + text(e, "description", "summary")
         blob = title + " " + clean(body, 600)
-        core = match(blob, CORE)
-        if use_filter and not (core or match(blob, BROAD)):
+        topics = classify(blob)
+        if use_filter and not (topics or match(blob, BROAD)):
             continue
         img = ""
         for c in e.iter():
@@ -154,7 +168,7 @@ def read_feed(src, url, tag, use_filter):
                     break
         rows.append({
             "title": title, "url": link, "source": src, "tag": tag,
-            "topic": "furniture" if core else "design",
+            "topics": topics,
             "date": parse_date(text(e, "pubDate", "published", "updated", "date")),
             "summary": clean(text(e, "description", "summary") or body),
             "image": img or first_img(body),
