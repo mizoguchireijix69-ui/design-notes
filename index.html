@@ -44,6 +44,22 @@ a.c:hover .th img{transform:scale(1.04)}
 .tl .item:before{content:"";position:absolute;left:-27px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--tx)}
 .tl .y{font-family:Georgia,serif;font-size:13px;color:var(--sub);letter-spacing:.1em}
 .tl h3{margin:0;font-size:16px}.tl p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.hnote{font-size:12px;color:var(--sub);margin:6px 0 4px}
+.lanes{display:grid;grid-template-columns:1fr 70px 1fr;gap:0 16px;padding:14px 0 8px;font-size:12px;letter-spacing:.2em;color:var(--sub)}
+.lanes span:first-child{text-align:right}
+.ev{display:grid;grid-template-columns:1fr 70px 1fr;gap:0 16px;padding:18px 0;border-top:1px solid var(--ln);align-items:start}
+.yr{text-align:center;font-family:Georgia,serif;font-size:15px;letter-spacing:.06em;padding-top:2px}
+.hc h3{margin:2px 0 4px;font-size:16px;line-height:1.5}
+.hc p{margin:0 0 6px;font-size:13.5px;color:var(--sub)}
+.hc .src{font-size:12px;color:var(--sub)}
+.hc .src a{text-decoration:underline;text-underline-offset:2px}
+.hc .src a:hover{color:var(--tx)}
+.cw .m{text-align:right}.cw .hc{text-align:right}
+.cw:empty,.cj:empty{display:none}
+.ev.one{grid-template-columns:70px 1fr}
+.ev.one .yr{order:-1;text-align:left}
+.ev.one .cw .hc{text-align:left}.ev.one .cw .m{text-align:left}
+@media (max-width:760px){.lanes{display:none}.ev{grid-template-columns:1fr;gap:4px}.ev .yr{text-align:left;order:-1}.cw .hc{text-align:left}.cw .m{text-align:left}.ev.one{grid-template-columns:1fr}}
 .memo{max-width:640px;margin-top:28px}
 input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:0;padding:10px;font:inherit;font-size:15px}
 .row{display:flex;gap:8px;margin:8px 0 22px}.row button{background:var(--tx);color:var(--bg);border:0;padding:0 20px;cursor:pointer;font-family:inherit}
@@ -71,7 +87,11 @@ section[hidden]{display:none}
 <button class="more" id="more" hidden>MORE</button>
 </section>
 
-<section id="hist" hidden><div class="tl" id="tl"></div></section>
+<section id="hist" hidden>
+<div class="topics" id="reg" style="margin-bottom:6px"><button data-v="all" class="on">すべて</button><button data-v="world">世界</button><button data-v="japan">日本</button></div>
+<p class="hnote">各項目の説明は、出典として挙げたページをもとにした要約です。詳しくはリンク先をご覧ください。</p>
+<div id="tl2"></div>
+</section>
 
 <section id="memo" hidden><div class="memo">
 <textarea id="mt" rows="3" placeholder="気になった椅子、ディテール、言葉など"></textarea>
@@ -120,8 +140,33 @@ fetch("articles.json?"+Date.now()).then(function(r){return r.json()}).then(funct
   buildTopics();show();
 }).catch(function(){$("grid").innerHTML='<p class="empty">articles.json を読み込めませんでした。</p>'});
 
-var HIST=[["1859","Thonet No.14","曲木技術による量産椅子。近代家具の原点。"],["1919","バウハウス設立","芸術と工業の統合を掲げた。"],["1933","アアルト Stool 60","積層合板と曲げ脚の北欧モダン。"],["1949","ウェグナー The Chair","木工の細部を極めた名作。"],["1954","柳宗理 バタフライスツール","成形合板で日本の造形を示した。"],["1956","イームズ ラウンジチェア","成形合板と革の快適性を量産へ。"],["1981","メンフィス","色・柄・形の自由さでモダニズムに異を唱えた。"],["1986","倉俣史朗 How High the Moon","メッシュで軽さと透明感を椅子に。"],["2006","Super Normal","日常のものの再評価。"]];
-$("tl").innerHTML=HIST.map(function(h){return '<div class="item"><span class="y">'+h[0]+'</span><h3>'+h[1]+'</h3><p>'+h[2]+'</p></div>'}).join("");
+var HIST=[
+["1859","world","Thonet No.14（コンシューマー・チェア）","曲木の部材を少数に絞り、分解して箱詰めできる構造にした量産椅子。1930年までに約5000万脚が売れたとされる。",[["Design Museum","https://designmuseum.org/discover-design/all-design-objects/thonet-chair-no-14"],["V&A（Thonetと曲木家具）","https://www.vam.ac.uk/articles/thonet-and-the-invention-of-bentwood-furniture"]]],
+["1919","world","バウハウス設立（ワイマール）","建築家グロピウスが設立した造形学校。芸術と工芸、建築の統合を掲げ、1925年にデッサウ、1932年にベルリンへ移り、1933年に閉校した。",[["メトロポリタン美術館","https://www.metmuseum.org/essays/the-bauhaus-1919-1933"],["deutschland.de","https://www.deutschland.de/en/topic/culture/inspired-by-the-bauhaus"]]],
+["1933","world","アアルト Stool 60","積層材を曲げた「L脚」を考案し、3本脚の積み重ねられるスツールに。1933年11月にロンドンの展覧会で初めて披露された。",[["MoMA 所蔵作品","https://www.moma.org/collection/works/1882"],["Finland.fi","https://finland.fi/?p=2661"]]],
+["1949","world","ウェグナー The Chair（Round Chair）","背と肘掛けを一続きの半円でつないだ肘掛け椅子。1951〜52年にニューヨーク近代美術館などのグッドデザイン展に出品され、翌年MoMAに収蔵された。",[["Wikipedia（The Round Chair）","https://en.wikipedia.org/wiki/The_Round_Chair"],["Vitra Design Museum コレクション","https://collection.design-museum.de/en/collection/item/41632/"]]],
+["1954","japan","柳宗理 バタフライスツール","成形合板の2枚の部材を金具でつないだスツール。1954年に柳がデザインし、天童木工が製品化して1956年に販売を始めた。1957年のミラノ・トリエンナーレで金賞を受けた。",[["東北学院大学 紀要（天童木工）","https://www.tohoku-gakuin.ac.jp/research/journal/bk2012/pdf/bk2012no07_04.pdf"],["All About 名作椅子","https://allabout.co.jp/gm/gc/40751/3/"]]],
+["1956","world","イームズ・ラウンジチェア＆オットマン","成形合板と革のラウンジチェア。1956年にテレビ番組『Home』で披露され、ハーマンミラーが販売を始めた。以来、生産が続いている。",[["Herman Miller（デザインストーリー）","https://www.hermanmiller.com/en_us/products/seating/lounge-seating/eames-lounge-chair-and-ottoman/design-story/"],["Herman Miller（開発史）","https://store.hermanmiller.com/features-eames-lounge-chair-design-history.html?lang=en_CA"]]],
+["1957","japan","グッドデザイン商品選定制度（Gマーク）","通商産業省が創設した、優れた商品デザインを選ぶ制度。1998年に民営化され、現在のグッドデザイン賞につながっている。",[["経済産業省 資料","https://www.meti.go.jp/policy/mono_info_service/mono/human-design/file/2016handbook/02_gaiyou.pdf"],["政府広報（Highlighting Japan）","https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201708/201708_03_jp.html"]]],
+["1960","japan","世界デザイン会議（東京）","日本初の国際デザイン会議。1960年5月に東京で開かれ、国内外の建築家やデザイナーが集まった。これを契機にメタボリズム・グループが結成されたことでも知られる。",[["artscape","https://artscape.jp/artword/6190/"],["大阪大学 論文（60年代デザイン運動と東京オリンピック）","https://ir.library.osaka-u.ac.jp:443/repo/ouka/all/56413/jjsd65_108.pdf"]]],
+["1964","japan","東京オリンピックのデザイン","競技種目を表すピクトグラムが体系的に作られたのは、この大会が世界で初めてとされる。美術評論家の勝見勝がアートディレクターを務めた。",[["文部科学省 資料","https://www.mext.go.jp/sports/content/20220331-spt_oripara-000018028_18-1.pdf"],["IOC","https://www.olympics.com/ioc/news/developing-a-new-global-visual-communication-language"]]],
+["1980","japan","無印良品が誕生","西友のプライベートブランドとして誕生。「素材の選択」「工程の点検」「包装の簡略化」を原則とし、1989年に良品計画が設立された。",[["無印良品 公式","https://www.muji.com/jp/about/"],["MarkeZine","https://markezine.jp/article/detail/71378"]]],
+["1981","world","メンフィス、ミラノで初のコレクションを発表","1980年末にソットサスの自宅に若手デザイナーが集まって結成。1981年のミラノ・サローネで最初のコレクションを発表し、色・柄・形の自由さで注目を集めた。",[["Wallpaper*","https://www.wallpaper.com/design-interiors/memphis-design-group-definitive-guide"],["Cooper Hewitt","https://collection.cooperhewitt.org/people/18045809/bio"]]],
+["1986","japan","倉俣史朗 How High the Moon","鋼のメッシュ（エキスパンドメタル）だけで椅子の輪郭を作った肘掛け椅子。内部に骨組みがなく、軽さと透明感が際立つ。",[["メトロポリタン美術館","https://www.metmuseum.org/art/collection/search/484990"],["美術手帖","https://bijutsutecho.com/exhibitions/4954"]]],
+["2006","japan","Super Normal展（東京）","深澤直人とジャスパー・モリソンが企画し、2006年6月に東京のAXISギャラリーで開催。200点以上の「ふつうの」日用品を並べた。",[["Jasper Morrison（公式）","https://jaspermorrison.com/exhibitions/2000-2009/super-normal"],["Tokyo Art Beat","https://www.tokyoartbeat.com/en/events/-/2006/D351"]]]
+];
+var reg="all";
+function renderHist(){
+  var rows=HIST.filter(function(e){return reg==="all"||e[1]===reg});
+  var one=reg!=="all";
+  $("tl2").innerHTML=(one?"":'<div class="lanes"><span>世界</span><span></span><span>日本</span></div>')+rows.map(function(e){
+    var srcs=e[4].filter(function(s){return ok(s[1])}).map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join("　／　");
+    var card='<div class="hc"><div class="m">'+(e[1]==="world"?"WORLD":"JAPAN")+'</div><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><div class="src">出典：'+srcs+'</div></div>';
+    return '<div class="ev'+(one?" one":"")+'"><div class="cw">'+(e[1]==="world"?card:"")+'</div><div class="yr">'+esc(e[0])+'</div><div class="cj">'+(e[1]==="japan"?card:"")+'</div></div>'}).join("");
+}
+$("reg").querySelectorAll("button").forEach(function(b){b.onclick=function(){
+  reg=b.dataset.v;$("reg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderHist()}});
+renderHist();
 
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
