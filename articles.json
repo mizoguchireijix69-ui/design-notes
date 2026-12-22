@@ -6,7 +6,7 @@
    "url": "https://www.designboom.com/architecture/top-10-private-houses-2026/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "a house built from straw, a relocatable japanese cabin, and a cavernous brick dwelling are…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/fran-silvester-intersecting-cylinders-house-designboom-700-500x400-22b08q85r191.jpg"
@@ -16,17 +16,34 @@
    "url": "https://www.dezeen.com/2026/12/21/celsius-ovens-asko-products-appliances-lighting-furniture-dezeen-showroom/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "furniture",
+   "topics": [
+    "product",
+    "interior"
+   ],
    "date": "2026-12-21",
    "summary": "A high-tech, sleek oven designed to bring professional-grade cooking to the home is among …",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/celsuis-ovens-asko-showroom_dezeen_2364_col_0-1024x1024.jpg"
+  },
+  {
+   "title": "Ten houses that \"harness the potential of nature\" in the Pacific Northwest",
+   "url": "https://www.dezeen.com/2026/12/21/new-northwest-architecture-book-lauren-gallow/",
+   "source": "Dezeen",
+   "tag": "海外",
+   "topics": [
+    "studio"
+   ],
+   "date": "2026-12-21",
+   "summary": "New Northwest: Residential Architecture in the Evergreen State showcases the lineage of th…",
+   "image": "https://static-2026.dezeen.com/uploads/2026/12/gallow-book-new-northwest-architecture_dezeen_2364_sq-1024x1024.jpg"
   },
   {
    "title": "the best car designs of 2026: from electric concepts to supercars",
    "url": "https://www.designboom.com/technology/top-10-cars-of-2026/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "furniture",
+   "topics": [
+    "interior"
+   ],
    "date": "2026-12-21",
    "summary": "from ferrari’s first fully electric car to MSCHF’s surreal automotive sculptures, these te…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/audi-zero-5-6a5622ebde9ee-500x400-22b08q85r997.jpg"
@@ -36,7 +53,9 @@
    "url": "https://www.dezeen.com/2026/12/21/eureka-sorenson-office-withwarmth-studio/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-21",
    "summary": "A corrugated metal facade encloses this pared-back family home in Melbourne, designed by N…",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/eureka-sorenson-office-and-partners-withwarmth-studio-architecture-residential-melbourne-australia-houses_dezeen_2364_sq-1024x1024.jpg"
@@ -46,17 +65,34 @@
    "url": "https://www.dezeen.com/2026/12/21/micro-microverdi-worlds-smallest-suv/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "product"
+   ],
    "date": "2026-12-21",
    "summary": "The manufacturer behind the viral Microlino bubble car has unveiled an equally tiny, elect…",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/sq-microverdi-micro-suv_dezeen_2364_col_0-1024x1024.jpg"
+  },
+  {
+   "title": "Populous unveils first new Saudi World Cup stadium",
+   "url": "https://www.dezeen.com/2026/12/21/aramco-stadium-populous-saudi-world-cup/",
+   "source": "Dezeen",
+   "tag": "海外",
+   "topics": [
+    "studio"
+   ],
+   "date": "2026-12-21",
+   "summary": "Populous has completed the 47,000-seat Aramco Stadium in Al Khobar, Saudi Arabia, ahead of…",
+   "image": "https://static-2026.dezeen.com/uploads/2026/12/aramco-stadium-populous-saudi-world-cup-sq_dezeen_2364_col_0-1024x1024.jpg"
   },
   {
    "title": "The best interiors of 2026",
    "url": "https://www.dezeen.com/2026/12/21/best-interiors-2026-review/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "furniture",
+   "topics": [
+    "product",
+    "interior"
+   ],
    "date": "2026-12-21",
    "summary": "Continuing our review of the year, Dezeen editorial team have each picked the interior tha…",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/louise-chen-paris-apartment-sq-1024x1024.jpg"
@@ -66,7 +102,9 @@
    "url": "https://www.designboom.com/design/designboom-readers-mark-2026-design-winners/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "furniture",
+   "topics": [
+    "interior"
+   ],
    "date": "2026-12-21",
    "summary": "two lamps and a sofa make up this year's winners, each starting from its material. The pos…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/design_thumb_700x560-500x400-22b08q85r111.jpg"
@@ -76,7 +114,7 @@
    "url": "https://house.muji.com/life/clmn/mujiur-report/re_261221/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "MUJI×UR団地リノベーションプロジェクトでは、これまで団地の住戸を中心に、住まい方や暮らし方を考えてきまし...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/21152252/re_261221_01.jpg"
@@ -86,7 +124,7 @@
    "url": "https://www.designboom.com/architecture/45-degree-glazed-stairwell-two-staggered-volumes-akashi-house-tato-architects/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "tato architects splits the family house into two diagonally offset volumes, making room fo…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/11/house-akashi-tato-architects-two-diagonally-offset-volumes-designboom-700-500x400-22b08q85r987.jpg"
@@ -96,7 +134,7 @@
    "url": "https://www.dezeen.com/2026/12/21/best-exhibitions-dezeen-events-guide-2026/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "We've selected some of the best exhibitions on display during 2026 from Dezeen Events Guid…",
    "image": "https://static-2026.dezeen.com/uploads/2026/07/Aino-Alvar-Aalto_dezeen_2364_col_0-1024x1024.jpg"
@@ -106,7 +144,7 @@
    "url": "https://www.axismag.jp/posts/2026/12/734678.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "横浜市にある京急ミュージアムで、2027年2月17日（水）まで、「横浜サイン展・巡回展×京急ミュージアム」が開催されている。館内の展示車両を会場に、中吊り広告の形式を活用して、横浜…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/main-7-540x720.jpg"
@@ -116,7 +154,7 @@
    "url": "https://www.japandesign.ne.jp/news/2026/12/91362/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-21",
    "summary": "インクデザイン株式会社が、ディレクター（IR・統合報告書・IRサイト）を募集している。 上場企業が株主や投資家とコミュニケーションを取るための活動である「IR」領域のデザインを行う…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/69df48942146d-840x472.jpg"
@@ -126,17 +164,33 @@
    "url": "https://www.dezeen.com/2026/12/20/assembled-boxes-igarchitects/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-20",
    "summary": "Japanese studio IGArchitects has arranged a family home on a compact site in Tokyo as a se…",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/assembled-boxes-igarchitects-tokyo-japan-family-home-residential-sq_dezeen_2364_col_0-1024x1024.jpg"
+  },
+  {
+   "title": "The top 10 houses of 2026",
+   "url": "https://www.dezeen.com/2026/12/20/top-houses-2026/",
+   "source": "Dezeen",
+   "tag": "海外",
+   "topics": [
+    "studio"
+   ],
+   "date": "2026-12-20",
+   "summary": "Next in our review of 2026, feast your eyes on our roundup of the most remarkable houses p…",
+   "image": "https://static-2026.dezeen.com/uploads/2026/01/clay-rise-templeton-ford_dezeen_2364_sq-411x411.jpg"
   },
   {
    "title": "two corner-hinged doors shift configuration of brushed-aluminum and steel cabinet",
    "url": "https://www.designboom.com/design/two-corner-hinged-doors-configuration-brushed-aluminum-steel-cabinet-d-i-georgi-djongarski/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "furniture"
+   ],
    "date": "2026-12-20",
    "summary": "built from brushed aluminum and polished stainless steel, the d=I cabinet uses corner-join…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/georgi-djongarski-d-i-cabinet-aluminum-steel-designboom-700-500x400-22b08q85r553.jpg"
@@ -146,47 +200,23 @@
    "url": "https://www.dezeen.com/2026/12/20/batek-architekten-sch33-apartment/",
    "source": "Dezeen",
    "tag": "海外",
-   "topic": "furniture",
+   "topics": [
+    "furniture",
+    "interior",
+    "studio"
+   ],
    "date": "2026-12-20",
    "summary": "Local studio Batek Architekten has overhauled a \"gutted space\" in Berlin, creating a tacti…",
    "image": "https://static-2026.dezeen.com/uploads/2026/12/sch33-batek-architekten-berlin_dezeen_2364_col_sq-1024x1024.jpg"
-  },
-  {
-   "title": "Newkid's Toronto office features a 24-foot-long table",
-   "url": "https://www.dezeen.com/2026/12/19/newkid-office-toronto-sara-reid-alan-delaney/",
-   "source": "Dezeen",
-   "tag": "海外",
-   "topic": "furniture",
-   "date": "2026-12-19",
-   "summary": "A dark burgundy band engulfs the centre of this otherwise neutral office space in Toronto,…",
-   "image": "https://static-2026.dezeen.com/uploads/2026/12/new-kid_sarah-reid_dezeen_sq1-1024x1024.jpg"
-  },
-  {
-   "title": "Street bisects limestone-clad conference centre in Nîmes by 3XN",
-   "url": "https://www.dezeen.com/2026/12/19/centre-des-congres-nimes-3xn/",
-   "source": "Dezeen",
-   "tag": "海外",
-   "topic": "design",
-   "date": "2026-12-19",
-   "summary": "Danish studio 3XN has created a limestone-clad conference centre in Nîmes, France, which a…",
-   "image": "https://static-2026.dezeen.com/uploads/2026/12/centre-des-congres-nimes-3xn-architecture-conference-centres-france_dezeen_2364_sq-1024x1024.jpg"
-  },
-  {
-   "title": "The top 10 home interiors of 2026",
-   "url": "https://www.dezeen.com/2026/12/19/top-home-interiors-2026-review/",
-   "source": "Dezeen",
-   "tag": "海外",
-   "topic": "furniture",
-   "date": "2026-12-19",
-   "summary": "From Sabine Marcelis's loft apartment to a 19th-century sailor's house, we've rounded up o…",
-   "image": "https://static-2026.dezeen.com/uploads/2026/12/sabine-marcelis-home-rotterdam-sq-1024x1024.jpg"
   },
   {
    "title": "CAN reimagines london terraced home through brazilian modernism and industrial metalwork",
    "url": "https://www.designboom.com/architecture/can-london-terraced-home-brazilian-modernism-industrial-metalwork-house-tropicalia/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-19",
    "summary": "pairing raw concrete, brick, and microcement with saturated kitchen cabinetry and handmade…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/can-catford-london-house-tropicalia-designboom-700-500x400-22b08q85r336.jpg"
@@ -196,7 +226,9 @@
    "url": "https://www.designboom.com/design/sweet-n-savoury-studio-3d-print-hingeless-sunglasses-magnetic-loop-through-everything-999/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-18",
    "summary": "through everything (999) is a one-piece performance sunglass printed in glass-fibre nylon,…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/12/through-everything-999-one-piece-sunglass-3d-print-magnetic-temple-tips-sweet-n-savoury-studio-designboom-700-500x400-22b08q85r816.jpg"
@@ -206,7 +238,7 @@
    "url": "https://www.designboom.com/art/top-10-installations-2026/",
    "source": "designboom",
    "tag": "海外",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-18",
    "summary": "from a monumental fog sculpture in paris to a broken eiffel tower in the nevada desert, th…",
    "image": "https://www.designboom.com/wp-content/uploads/2026/11/top-10-installations-2026-designboom-700-500x400-22b08q85r500.jpg"
@@ -216,7 +248,9 @@
    "url": "https://www.axismag.jp/posts/2026/12/734187.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-18",
    "summary": "元麻布の住宅街に現れた「EPAZABU」。 クリエイターの制作と生活を支える複合スペース 六本木ヒルズからほど近い、元麻布の閑静な住宅街に、複合スペース「EPAZABU」がオープン…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/IMG_7791-469x720.jpg"
@@ -226,7 +260,7 @@
    "url": "https://www.japandesign.ne.jp/column/adobe-202611/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-18",
    "summary": "撮影前のイメージ共有やビジュアルの検証など、デザインの現場では完成形を具体的に伝えることが欠かせません。一方で、理想の構図や雰囲気に合う素材を探し、複数のパターンを用意する作業には…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/media_189aee6db344b6ddb95e10c7d7722c534bdff93f1-840x490.webp"
@@ -236,7 +270,11 @@
    "url": "https://www.axismag.jp/posts/2026/12/734709.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "table",
+    "product",
+    "furniture"
+   ],
    "date": "2026-12-18",
    "summary": "「REMARE Plastic SUMMIT2026」より、「Tray Block Table」三坂ライト工業（2026）Photo by Shunsuke Watanabe (@…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/01_TOP_REMARE_TRAY-BLOCK-TABLE_2_1440_72.jpg"
@@ -246,7 +284,9 @@
    "url": "https://www.axismag.jp/posts/2026/12/733503.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "interior"
+   ],
    "date": "2026-12-18",
    "summary": "シンプルなコンセプトとデザイン、という点で注目を集めているだけでなく、画期的なロケーションに店舗を展開しているカプセルホテル「ナインアワーズ」が、この度名古屋の中心地に「ナインアワ…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/75360_f-720x479.jpg"
@@ -256,7 +296,9 @@
    "url": "https://mag.tecture.jp/product/20261218-163084/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-18",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/12/08100710/archidesign_naruse-inokuma_image01_hr-1600x1067.webp"
@@ -266,7 +308,7 @@
    "url": "https://www.japandesign.ne.jp/news/2026/12/91360/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-18",
    "summary": "株式会社ボーダレスが、UI／UXデザイナー・Webデザイナーを募集している。 「境界（Border）のない」世界を目指し、グローバルなEコマース事業や多言語Webサービスを展開する…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/6b0816a629313-749x560.jpg"
@@ -276,7 +318,9 @@
    "url": "https://www.axismag.jp/posts/2026/12/734065.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "product"
+   ],
    "date": "2026-12-17",
    "summary": "日本中どこのオフィスでも目にする「アラビックヤマト」糊。その姿を大きく変える「アラビックヤマトスタンプ」が発売される。 ビジネスデザイン会社のkenmaと接着・粘着剤メーカーのヤマ…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/main-3-720x480.jpg"
@@ -286,7 +330,7 @@
    "url": "https://www.japandesign.ne.jp/news/2026/12/91515/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-17",
    "summary": "公益財団法人日本デザイン振興会が主催する「2026年度グッドデザイン・ニューホープ賞」の最終審査会が2026年12月12日に行われ、最優秀賞が発表された。 同賞は、専門学校や大学な…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/26NHA040001-792x560.jpg"
@@ -296,7 +340,9 @@
    "url": "https://www.axismag.jp/posts/2026/12/734485.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "product"
+   ],
    "date": "2026-12-17",
    "summary": "公益財団法人日本デザイン振興会は、「2026年度グッドデザイン・ニューホープ賞」の最優秀賞を発表した。5回目となる本年度は、全国から過去最多となる1,060件の応募が寄せられ、14…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/DSC9704-720x479.jpg"
@@ -306,7 +352,7 @@
    "url": "https://www.japandesign.ne.jp/news/2026/12/91529/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-17",
    "summary": "株式会社パイ インターナショナルが、書籍『タイムトラベル・ホテル ～世界の泊まれる歴史建築～』を2026年11月に発売した。 本書は、世界各地の泊まれる文化財や歴史的建造物を「歴史…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/12505-1308-7e0e765030dc66e053e40848839530d7-1600x2270-1-395x560.webp"
@@ -316,7 +362,7 @@
    "url": "https://www.japandesign.ne.jp/event/creativewomen-nakkaart/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "大阪中之島美術館にて、「つくる女性の100年」が2027年1月9日から3月22日まで開催されます。 —以下、公式サイトの紹介文を抜粋— 女性の表現者たちのおよそ100年の歩みをたど…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/11/2400098ac29203c0b66f814339bfa1e6-396x560.jpg"
@@ -326,7 +372,7 @@
    "url": "https://www.japandesign.ne.jp/interview/creating-with-ai-kitazawa/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "AIは単なる「仕事の効率化ツール」というフェーズを越え、クリエイターの表現を広げる「共創パートナー」へと進化しています。この連載では、さまざまな立場のデザイナーやクリエイターに、A…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/11/261019_JDN-0233-1-840x560.jpg"
@@ -336,17 +382,29 @@
    "url": "https://house.muji.com/life/resident/kinoie/index_261215/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "「希望がかないました。今までよりもずっと暮らしやすくなりましたから」。 そう話してくださるのは、神奈川県小田原...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/16132453/in_entry_01.jpg"
+  },
+  {
+   "title": "JSWD、リヤドの「RIYMAR Towers」設計コンペに勝利。岩山とオアシスを思わせる高層複合施設",
+   "url": "https://www.axismag.jp/posts/2026/12/731904.html",
+   "source": "AXIS",
+   "tag": "国内",
+   "topics": [
+    "studio"
+   ],
+   "date": "2026-12-16",
+   "summary": "Photo:JSWD/PlayTime サウジアラビアの不動産開発会社RIYMAR Real Estateは、首都リヤドで計画する複合開発「RIYMAR Towers」の国際指名設…",
+   "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/11/123232-full_6515-6_123232_sc_v2com-720x720.jpg"
   },
   {
    "title": "47 FASHION 2027 Wear We Where",
    "url": "https://www.japandesign.ne.jp/event/47fashion2027-d47museum/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "東京のd47 MUSEUMにて、「47 FASHION 2027 Wear We Where」が2027年2月28日まで開催されています。 —以下、公式サイトの紹介文を抜粋— d4…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/11/151469-840x472.jpg"
@@ -356,7 +414,7 @@
    "url": "https://mag.tecture.jp/product/20261216-163072/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/12/08100642/archidesign_nagayama_image01_hr-1600x1067.webp"
@@ -366,7 +424,7 @@
    "url": "https://www.japandesign.ne.jp/news/2026/12/91314/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-16",
    "summary": "Craif株式会社が、クリエイティブディレクター、アートディレクター・デザイナー、コンテンツディレクターを募集している。 同社は、名古屋大学発のバイオAIスタートアップ企業。尿など…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/12/6af9c26696b0d-840x472.jpg"
@@ -376,7 +434,7 @@
    "url": "https://www.japandesign.ne.jp/event/yoshirotten-tokyonode/",
    "source": "JDN",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-15",
    "summary": "東京のTOKYO NODEにて、「ヨシロットン展 彼方との交信／BEYOND EARTH」が2027年1月11日まで開催しています。 —以下、公式サイトの紹介文を抜粋— 地上約20…",
    "image": "https://www.japandesign.ne.jp/wp/wp-content/uploads/2026/11/202609241120516ab4890344504-840x472.jpg"
@@ -386,7 +444,10 @@
    "url": "https://www.axismag.jp/posts/2026/12/734148.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "table",
+    "furniture"
+   ],
    "date": "2026-12-15",
    "summary": "英国・ロンドンを拠点とするコンシューマーテクノロジーブランドNothingは、新たなフラッグシップイヤホン「Ear (note)」と、AI機能を進化させた「Essential」を発…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/main-720x405.png"
@@ -396,7 +457,10 @@
    "url": "https://www.axismag.jp/posts/2026/12/732534.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "product",
+    "studio"
+   ],
    "date": "2026-12-14",
    "summary": "photo by Kenji Kagawa 香川県高松市を拠点に、庵治石からプロダクトを開発するAJI PROJECTが、福井県のataW（アタウ）で「READY MADE+」を1…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/11/0ff74184d47129b7d11d8e6ac2a60496-720x480.jpeg"
@@ -406,27 +470,20 @@
    "url": "https://www.axismag.jp/posts/2026/12/733968.html",
    "source": "AXIS",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "chair",
+    "furniture"
+   ],
    "date": "2026-12-14",
    "summary": "四六判、全160ページ。定価2,860円（税込） フランスのクチュリエ、クリスチャン・ディオール（Christian Dior）の著書『ファッションの小さな辞典 すべての女性に素敵…",
    "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/main-2-497x720.jpg"
-  },
-  {
-   "title": "Moooi、3つの新作照明デザインを発表。建築照明と装飾照明を融合し、空間演出の可能性を広げる",
-   "url": "https://www.axismag.jp/posts/2026/12/733116.html",
-   "source": "AXIS",
-   "tag": "国内",
-   "topic": "furniture",
-   "date": "2026-12-14",
-   "summary": "オランダのデザインブランドMoooiは、ホスピタリティ空間に向けた照明のラインナップを拡充する3つの新作を発表した。マルセル・ワンダースが照明メーカーのIntra lighting…",
-   "image": "https://www.axismag.jp/axismag-admin/wp-content/uploads/2026/12/MOOOI_Powerline_Intra-lighting_AppliedRenders_012-720x480.jpg"
   },
   {
    "title": "大掃除を軽やかに終わらせる「お掃除のコツまとめ」",
    "url": "https://house.muji.com/life/clmn/tebiki/tebiki_261211/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-11",
    "summary": "「みんなでつくる住まいの手引き」では、快適な暮らしに役立つ知識や住まいを長持ちさせる適切なお手入れ方法をお伝え...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/11203935/tebiki_261211_01.jpg"
@@ -436,7 +493,7 @@
    "url": "https://mag.tecture.jp/product/20261211-163061/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-11",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/12/08100456/archidesign_yoshida_image01_hr-1600x1067.webp"
@@ -446,7 +503,10 @@
    "url": "https://house.muji.com/life/clmn/sumai/sumai_261211/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "furniture",
+    "product"
+   ],
    "date": "2026-12-11",
    "summary": "無印良品の家が大切にしているのが「暮らしの器」という考え方。住まい手が心地よく、自分らしい暮らしを叶えられる、...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/10112423/sumai_261211_01.jpg"
@@ -456,7 +516,9 @@
    "url": "https://mag.tecture.jp/product/20261209-163050/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-09",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/12/08100434/archidesign_kawashima_image01_hr-1600x1067.webp"
@@ -466,7 +528,9 @@
    "url": "https://house.muji.com/life/clmn/sumai/sumai_261208_1/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-08",
    "summary": "※このレポートは、2026年11月8日(日)に無印良品の家 名古屋店の木の家 平屋モデルハウス内で行われたトー...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/07153739/sumai_261208_1_01.jpg"
@@ -476,7 +540,7 @@
    "url": "https://house.muji.com/life/resident/muji-infill0/i-261208/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-08",
    "summary": "「断熱性をはじめとして、長く安心して過ごせる住まいづくりをコンセプトにしながら、性能面にも高いクオリティを追求...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/07152220/i261208_01.jpg"
@@ -486,7 +550,9 @@
    "url": "https://house.muji.com/life/clmn/sumai/sumai_261208_2/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "studio"
+   ],
    "date": "2026-12-08",
    "summary": "※このレポートは、2026年11月8日(日)に無印良品の家 名古屋店の木の家モデルハウス内で行われたトークイベ...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/07154326/sumai_261208_2_01.jpg"
@@ -496,7 +562,9 @@
    "url": "https://house.muji.com/life/clmn/smallhouse/sumai_261207/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "furniture"
+   ],
    "date": "2026-12-07",
    "summary": "無印良品の家づくりは、「部屋数」という従来の概念から脱却して、「一室空間」とすることで、暮らしの変化に追随する...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/12/07112535/sumai_261207_01.jpg"
@@ -506,7 +574,10 @@
    "url": "https://house.muji.com/life/clmn/infill0-rtreport/sumai_261204/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [
+    "furniture",
+    "interior"
+   ],
    "date": "2026-12-04",
    "summary": "リノベ動画編集後記とは？ 無印良品がリノベーションした藤沢市の団地のお部屋で、2年間「住まいモニター」として暮...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/01/16174440/prof.png"
@@ -516,7 +587,7 @@
    "url": "https://house.muji.com/life/clmn/renov_nandemo/soudan_261201/",
    "source": "無印良品の家",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-12-01",
    "summary": "ご質問 冬のボーナスが出ました。最近は住宅ローンの金利も上がっていますし、ボーナスを使って繰上げ返済を行った方...",
    "image": "https://house.muji.com/wp-content/uploads/sites/5/2026/11/30182818/soudan_261201_01.png"
@@ -526,7 +597,7 @@
    "url": "https://mag.tecture.jp/product/20261126-161089/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-11-26",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/11/10231940/d65db90cb2cf0992b5e88d65dff27c5a.jpg"
@@ -536,7 +607,10 @@
    "url": "https://mag.tecture.jp/product/20261015-159262/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "furniture",
+   "topics": [
+    "furniture",
+    "chair"
+   ],
    "date": "2026-10-14",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/10/13222506/f07965e0ad312e8170b6bee7af7adb5b.png"
@@ -546,7 +620,7 @@
    "url": "https://mag.tecture.jp/product/20260930-158155/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-09-30",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/09/28131716/a7ecf0e7fb68554303647a37a80adf6d.jpg"
@@ -556,7 +630,7 @@
    "url": "https://mag.tecture.jp/product/20260929-158026/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-09-29",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/09/09152409/470694ddfc812f3e469396fda6a09773.jpg"
@@ -566,7 +640,7 @@
    "url": "https://mag.tecture.jp/product/20260915-157529/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-09-14",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/09/03012110/AW-0703-0704.-0705-0706_main.jpg"
@@ -576,7 +650,7 @@
    "url": "https://mag.tecture.jp/product/20260914-157454/",
    "source": "TECTURE MAG",
    "tag": "国内",
-   "topic": "design",
+   "topics": [],
    "date": "2026-09-13",
    "summary": "",
    "image": "https://magazine-asset.tecture.jp/wpcms/wp-content/uploads/2026/12/01145921/monitor_asahiwoodtec_end.webp"
@@ -586,7 +660,7 @@
    "url": "https://journal.magisjapan.com/report/8445",
    "source": "MAGIS",
    "tag": "ブランド",
-   "topic": "design",
+   "topics": [],
    "date": "2026-04-13",
    "summary": "ミラノで、新しいクリエイションが動き出す。 Magis ミラノショールームでお会いしましょう。 2026 ミラノ デザインウィーク期間中、Magis ミラノショールームにて新作の展…",
    "image": "https://journal.magisjapan.com/wp-content/uploads/2024/04/Save_The_Date_mdw_2026-1-740x740.jpg"
@@ -596,7 +670,10 @@
    "url": "https://journal.magisjapan.com/report/others/8336",
    "source": "MAGIS",
    "tag": "ブランド",
-   "topic": "furniture",
+   "topics": [
+    "product",
+    "interior"
+   ],
    "date": "2025-11-18",
    "summary": "「特別なひとときを、デザインで彩る。」 特別な季節には、空間に新しい息吹をもたらすアイテムを贈りませんか。 Magisのホリデーコレクションでは、暮らしに遊び心と洗練を添えるプロダ…",
    "image": "https://journal.magisjapan.com/wp-content/uploads/2024/11/e-740x740.jpg"
