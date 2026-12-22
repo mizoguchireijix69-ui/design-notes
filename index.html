@@ -68,7 +68,10 @@ input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid 
 .note small{color:var(--sub)}
 footer{border-top:1px solid var(--ln);margin-top:72px;padding:22px 0 40px;font-size:11px;color:var(--sub);letter-spacing:.06em}
 section[hidden]{display:none}
-.hero{align-items:stretch}
+.hero{align-items:start}
+.hmain{min-width:0}
+.hmain .htxt{display:block;margin-top:18px}
+.hmain .htxt .m{margin-top:0}
 .hside{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0}
 .picks h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:11px;letter-spacing:.18em;font-weight:600;color:var(--sub)}
 .picks h4 button{background:none;border:0;color:var(--sub);cursor:pointer;font-size:12px;letter-spacing:.04em;font-family:inherit;padding:0}
@@ -121,7 +124,7 @@ var items=[],topic="all",src="all",shown=13,picks=[],needPick=true;
 function card(a,hero){
   var img='<div class="th">'+(ok(a.image)?'<img src="'+esc(a.image)+'" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.style.display=\'none\'">':'')+'</div>';
   var m='<div class="m">'+esc(a.source)+'　'+esc(dt(a.date))+'</div>';
-  if(hero)return '<div class="hero"><a class="c" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+img+'</a><div class="hside"><div class="picks" id="picks"></div><a class="c htxt" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+m+'<h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p></a></div></div>';
+  if(hero)return '<div class="hero"><div class="hmain"><a class="c" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+img+'</a><a class="c htxt" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+m+'<h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p></a></div><div class="picks" id="picks"></div></div>';
   return '<a class="c" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+img+m.replace('class="m"','class="m" style="margin-top:10px"')+'<h3>'+esc(a.title)+'</h3></a>';
 }
 function renderPicks(list){
@@ -132,7 +135,7 @@ function renderPicks(list){
     var wi=pool.filter(function(a){return ok(a.image)});
     var arr=(wi.length>=3?wi:pool).slice();
     for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}
-    picks=arr.slice(0,3);needPick=false;
+    picks=arr.slice(0,5);needPick=false;
   }
   box.innerHTML='<h4><span>PICK UP</span><button id="shuf">↻ シャッフル</button></h4>'+picks.map(function(a){
     var im=ok(a.image)?'<img src="'+esc(a.image)+'" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.style.display=\'none\'">':'';
