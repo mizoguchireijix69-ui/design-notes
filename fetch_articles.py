@@ -1,10 +1,12 @@
 """RSSから記事を集めて articles.json を作る（標準ライブラリのみ）。
 FEEDS に1行足せば媒体を追加できます。URLはRSSでもサイトのページでもOK（RSSは自動で探します）。"""
-import json, re, html, time, urllib.request
+import sys, json, re, html, time, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
+
+sys.stdout.reconfigure(line_buffering=True)  # ログを実行中にも表示する
 
 # (表示名, URL, 区分, キーワードで絞るか)
 FEEDS = [
@@ -15,7 +17,6 @@ FEEDS = [
     # ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),  # RSSが商品一覧で題名・日付が空のため停止中
     ("TECTURE MAG", "https://mag.tecture.jp/product/", "国内", False),
     ("無印良品の家", "https://house.muji.com/life/", "国内", False),
-    ("知財図鑑", "https://chizaizukan.com/", "国内", True),
     ("MAGIS", "https://journal.magisjapan.com/", "ブランド", False),
 ]
 # タブの分類キーワード（記事の題名・概要・本文に含まれると、そのタブに入ります。複数のタブに入ることもあります）
@@ -36,12 +37,16 @@ UA = {"User-Agent": "Mozilla/5.0 (personal design reader)"}
 
 def get(url):
     last = None
-    for _ in range(3):  # 一時的な失敗に備えて3回まで試す
+    for _ in range(2):  # 一時的な失敗に備えて2回まで試す
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read()
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).read()
+        except urllib.error.HTTPError as ex:
+            if 400 <= ex.code < 500:  # 404などはやり直しても無駄
+                raise
+            last = ex
         except Exception as ex:
             last = ex
-            time.sleep(2)
+        time.sleep(2)
     raise last
 
 
@@ -129,7 +134,7 @@ def load_feed(url):
     except Exception:
         pass
     cands += [urljoin(url, p) for p in ("feed/", "/feed/", "rss", "/rss", "feed", "/feed")]
-    for c in cands:
+    for c in list(dict.fromkeys(cands))[:6]:
         try:
             root = ET.fromstring(get(c))
             if has_entries(root):
