@@ -21,6 +21,7 @@ nav button.on{color:var(--tx);border-color:var(--tx)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 28px;flex-wrap:wrap}
 .topics button{background:none;border:0;color:var(--sub);font-size:14px;margin-right:18px;padding:0;cursor:pointer;font-family:inherit}
 .topics button.on{color:var(--tx);border-bottom:1px solid var(--tx)}
+.topics{display:flex;flex-wrap:wrap;gap:8px 20px}.topics button{margin-right:0}
 select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:0;padding:6px 10px;font:inherit;font-size:13px}
 .m{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
 .th{background:var(--ph);overflow:hidden;aspect-ratio:4/3}
@@ -61,9 +62,7 @@ section[hidden]{display:none}
 <main class="wrap">
 <section id="news">
 <div class="tools">
-<div class="topics" id="topics">
-<button data-v="all" class="on">すべて</button><button data-v="furniture">家具・インテリア</button><button data-v="design">デザイン全般</button>
-</div>
+<div class="topics" id="topics"></div>
 <select id="src"></select>
 </div>
 <div id="hero"></div>
@@ -95,15 +94,20 @@ function card(a,hero){
   return '<a class="c" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+img+m.replace('class="m"','class="m" style="margin-top:10px"')+'<h3>'+esc(a.title)+'</h3></a>';
 }
 function show(){
-  var list=items.filter(function(a){return(topic==="all"||a.topic===topic)&&(src==="all"||a.source===src)});
+  var list=items.filter(function(a){return(topic==="all"||(a.topics||[]).indexOf(topic)>=0)&&(src==="all"||a.source===src)});
   if(!list.length){$("hero").innerHTML="";$("grid").innerHTML='<p class="empty">該当する記事がありません。</p>';$("more").hidden=true;return}
   $("hero").innerHTML=card(list[0],true);
   var rest=list.slice(1,shown);
   $("grid").innerHTML=rest.map(function(a){return card(a,false)}).join("");
   $("more").hidden=list.length<=shown;
 }
-$("topics").querySelectorAll("button").forEach(function(b){b.onclick=function(){
-  topic=b.dataset.v;shown=13;$("topics").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});show()}});
+var TOPICS=[["all","すべて"],["furniture","家具"],["chair","チェア"],["table","テーブル"],["product","プロダクト"],["interior","インテリア"],["studio","デザインスタジオ"]];
+function buildTopics(){
+  $("topics").innerHTML=TOPICS.map(function(t){
+    var n=t[0]==="all"?items.length:items.filter(function(a){return(a.topics||[]).indexOf(t[0])>=0}).length;
+    return '<button data-v="'+t[0]+'" class="'+(t[0]===topic?"on":"")+'">'+t[1]+' <small style="opacity:.55">'+n+'</small></button>'}).join("");
+  $("topics").querySelectorAll("button").forEach(function(b){b.onclick=function(){topic=b.dataset.v;shown=13;buildTopics();show()}});
+}
 $("src").onchange=function(){src=this.value;shown=13;show()};
 $("more").onclick=function(){shown+=12;show()};
 
@@ -112,7 +116,7 @@ fetch("articles.json?"+Date.now()).then(function(r){return r.json()}).then(funct
   $("upd").textContent="UPDATED "+dt(d.updated||"—");
   var names=[];items.forEach(function(a){if(names.indexOf(a.source)<0)names.push(a.source)});
   $("src").innerHTML='<option value="all">すべての媒体</option>'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join("");
-  show();
+  buildTopics();show();
 }).catch(function(){$("grid").innerHTML='<p class="empty">articles.json を読み込めませんでした。</p>'});
 
 var HIST=[["1859","Thonet No.14","曲木技術による量産椅子。近代家具の原点。"],["1919","バウハウス設立","芸術と工業の統合を掲げた。"],["1933","アアルト Stool 60","積層合板と曲げ脚の北欧モダン。"],["1949","ウェグナー The Chair","木工の細部を極めた名作。"],["1954","柳宗理 バタフライスツール","成形合板で日本の造形を示した。"],["1956","イームズ ラウンジチェア","成形合板と革の快適性を量産へ。"],["1981","メンフィス","色・柄・形の自由さでモダニズムに異を唱えた。"],["1986","倉俣史朗 How High the Moon","メッシュで軽さと透明感を椅子に。"],["2006","Super Normal","日常のものの再評価。"]];
