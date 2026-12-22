@@ -55,11 +55,11 @@ a.c:hover .th img{transform:scale(1.04)}
 .hc .src a{text-decoration:underline;text-underline-offset:2px}
 .hc .src a:hover{color:var(--tx)}
 .cw .m{text-align:right}.cw .hc{text-align:right}
-.cw:empty,.cj:empty{display:none}
 .ev.one{grid-template-columns:70px 1fr}
 .ev.one .yr{order:-1;text-align:left}
 .ev.one .cw .hc{text-align:left}.ev.one .cw .m{text-align:left}
-@media (max-width:760px){.lanes{display:none}.ev{grid-template-columns:1fr;gap:4px}.ev .yr{text-align:left;order:-1}.cw .hc{text-align:left}.cw .m{text-align:left}.ev.one{grid-template-columns:1fr}}
+.ev.one .cw:empty,.ev.one .cj:empty{display:none}
+@media (max-width:760px){.cw:empty,.cj:empty{display:none}.lanes{display:none}.ev{grid-template-columns:1fr;gap:4px}.ev .yr{text-align:left;order:-1}.cw .hc{text-align:left}.cw .m{text-align:left}.ev.one{grid-template-columns:1fr}}
 .memo{max-width:640px;margin-top:28px}
 input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:0;padding:10px;font:inherit;font-size:15px}
 .row{display:flex;gap:8px;margin:8px 0 22px}.row button{background:var(--tx);color:var(--bg);border:0;padding:0 20px;cursor:pointer;font-family:inherit}
