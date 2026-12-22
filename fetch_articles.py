@@ -1,6 +1,6 @@
 """RSSから記事を集めて articles.json を作る（標準ライブラリのみ）。
 FEEDS に1行足せば媒体を追加できます。URLはRSSでもサイトのページでもOK（RSSは自動で探します）。"""
-import json, re, html, urllib.request
+import json, re, html, time, urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin
 from email.utils import parsedate_to_datetime
@@ -12,7 +12,7 @@ FEEDS = [
     ("JDN", "https://www.japandesign.ne.jp/feed/", "国内", True),
     ("Dezeen", "https://www.dezeen.com/feed/", "海外", True),
     ("designboom", "https://www.designboom.com/feed/", "海外", True),
-    ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),
+    # ("商店建築", "https://www.shotenkenchiku-plus.com/", "国内", True),  # RSSが商品一覧で題名・日付が空のため停止中
     ("TECTURE MAG", "https://mag.tecture.jp/product/", "国内", False),
     ("無印良品の家", "https://house.muji.com/life/", "国内", False),
     ("知財図鑑", "https://chizaizukan.com/", "国内", True),
@@ -28,7 +28,14 @@ UA = {"User-Agent": "Mozilla/5.0 (personal design reader)"}
 
 
 def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read()
+    last = None
+    for _ in range(3):  # 一時的な失敗に備えて3回まで試す
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read()
+        except Exception as ex:
+            last = ex
+            time.sleep(2)
+    raise last
 
 
 def clean(t, n=90):
@@ -169,6 +176,11 @@ def read_feed(src, url, tag, use_filter):
 
 
 def main():
+    try:
+        with open("articles.json", encoding="utf-8") as f:
+            old = json.load(f).get("items", [])
+    except Exception:
+        old = []
     items = []
     for src, url, tag, use_filter in FEEDS:
         try:
@@ -177,6 +189,15 @@ def main():
             items += got
         except Exception as ex:
             print(f"FAIL {src}: {ex}")
+            kept = []
+            for r in old:
+                if r.get("source") == src:
+                    r = dict(r)
+                    r["date"] = datetime.strptime(r["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                    kept.append(r)
+            if kept:
+                print(f"   前回の{len(kept)}件を残します")
+                items += kept
     if not items:
         raise SystemExit("記事を1件も取得できませんでした（articles.json は更新しません）")
     items.sort(key=lambda r: r["date"], reverse=True)
