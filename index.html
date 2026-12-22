@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>DESIGN NOTES</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -101,7 +102,7 @@ function show(){
   $("grid").innerHTML=rest.map(function(a){return card(a,false)}).join("");
   $("more").hidden=list.length<=shown;
 }
-var TOPICS=[["all","すべて"],["furniture","家具"],["chair","チェア"],["table","テーブル"],["product","プロダクト"],["interior","インテリア"],["studio","デザインスタジオ"]];
+var TOPICS=[["all","すべて"],["furniture","家具"],["chair","チェア"],["table","テーブル"],["product","プロダクト"],["interior","インテリア"],["studio","デザインスタジオ"],["architecture","建築"],["newproduct","新製品"],["trend","トレンド"]];
 function buildTopics(){
   $("topics").innerHTML=TOPICS.map(function(t){
     var n=t[0]==="all"?items.length:items.filter(function(a){return(a.topics||[]).indexOf(t[0])>=0}).length;
