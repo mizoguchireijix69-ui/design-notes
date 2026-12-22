@@ -28,6 +28,11 @@ TOPICS = {
     "product": ["product", "industrial design", "appliance", "プロダクト", "製品", "家電"],
     "interior": ["interior", "lighting", "lamp", "rug", "インテリア", "内装", "照明", "ラグ", "カーテン"],
     "studio": ["studio", "design office", "atelier", "スタジオ", "事務所", "アトリエ"],
+    "architecture": ["architect", "residential", "building", "pavilion", "建築", "住宅", "建物"],
+    "newproduct": ["new product", "launch", "unveil", "debut", "introduces", "new collection",
+                   "新製品", "新商品", "新作", "新発売", "発売"],
+    # トレンド: 言葉のほか、ここ数年の西暦（2年前〜来年）でも拾う
+    "trend": ["trend", "トレンド", "2024", "2025", "2026", "2027"],
 }
 # どのタブにも当たらなくても、デザイン全般の記事として取り込むための語
 BROAD = ["design", "exhibition", "デザイン", "展示会", "展覧会"]
@@ -59,7 +64,10 @@ def clean(t, n=90):
 def match(text, words):
     t = text.lower()
     for w in words:
-        if re.search(r"[a-z]", w):
+        if w.isdigit():  # 西暦は、前後が数字でないときだけ一致
+            if re.search(r"(?<![0-9])" + w + r"(?![0-9])", t):
+                return True
+        elif re.search(r"[a-z]", w):
             if re.search(r"\b" + re.escape(w), t):
                 return True
         elif w in t:
